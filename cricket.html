@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <title>Cricket Game</title>
+    <link rel="stylesheet" href="cricket.css">
+    
+</head>
+<body>
+
+<div class="game-container"> 
+   
+<div class=" Button-row"> 
+ 
+  
+<button class="choice-button"   onclick="
+userChoiceMge='you have chosen :Bat';
+//function ko call ker diya
+  computerChoice = generatecomputerChoice();
+  computerChoiceMsg= ` computer choice is :${computerChoice}`;
+ result = getResult('Bat',computerChoice);
+ showResult(userChoiceMge,computerChoice,result);
+"> <img src="bat.jpg" alt="BAt iamge" class="choice-image"></button>
+
+<button class="choice-button"  onclick="
+userChoiceMge='you have chosen :Ball';
+computerChoice = generatecomputerChoice();
+computerChoiceMsg= ` computer choice is :${computerChoice}`;
+result= getResult('Ball',computerChoice);
+showResult(userChoiceMge,computerChoice,result);
+"><img src="ball.jpeg" alt="Ball iamge" class="choice-image"></button>
+  
+  
+  
+<button class="choice-button"   onclick="
+userChoiceMge='you have chosen :stump';
+computerChoice = generatecomputerChoice(); 
+computerChoiceMsg= ` computer choice is :${computerChoice}`;
+result= getResult('stump',computerChoice);
+showResult(userChoiceMge,computerChoice,result);
+"><img src="stump.jpeg" alt="stump iamge" class="choice-image"></button>
+</div>
+
+<h1 id= "scores"> </h1>
+<h1 id="user-move"></h1>
+<h1 id="computer-move"></h1>
+<h1 id="result"></h1>
+<h1 id="score"></h1> 
+
+<button onclick="localStorage.clear()
+resetScore();
+ ">
+Reset 
+</button>
+
+</div>
+ 
+<script>
+
+
+  let scoreStr= localStorage.getItem('score');
+  let score;
+
+   resetScore(scoreStr);
+
+  function resetScore(scoreStr){
+     score =  scoreStr ? JSON.parse(scoreStr) :{ 
+    win: 0,
+    lost: 0 ,
+    tie: 0,
+  };
+
+  score.displayScore = function(){
+      return `won:${score.win} loss:${score.lost} tie:${score.tie}`;
+    }
+    showResult();
+    
+  }
+  
+ 
+
+
+//   if(scoreStr !== undefined){
+//   score = JSON.parse(scoreStr);
+//   }else{
+//     score = { 
+//     win: 0,
+//     lost: 0 ,
+//     tie: 0,
+  
+
+
+//   };
+// }
+ 
+  function generatecomputerChoice(){
+  
+  let randomNumber= Math.random()*3;
+  
+  if(randomNumber>0 && randomNumber<=1){
+   return 'Bat';
+ 
+} else if(randomNumber>1 && randomNumber<=2){
+   return 'Ball';
+  
+
+}else{
+   return 'stump';
+    
+
+}
+
+ 
+    }
+
+   function getResult(userMove,computerMove){
+      if(userMove==='Bat'){
+         if(computerMove=='Ball'){
+          score.win++;
+             return ` 🏆User won`;
+         }else if(computerMove=='stump'){
+           score.lost++;
+            return ` 😔User loss`;
+   
+
+         }else{
+           score.tie++;
+             return ` 😎it is a tie`;
+}
+
+      } else if(userMove==='Ball'){
+         if(computerMove=='stump'){
+           score.win +=1;
+               return ` 🏆User won`;
+         }else if(computerMove=='Bat'){
+           score.lost++;
+                  return ` 😔User loss`;
+   
+
+            }else{
+              score.tie++;
+                  return ` 😎it is a tie`;
+         }
+
+      }else if(userMove === 'stump'){
+         if(computerMove=='Bat'){
+           score.win +=1;
+            return ` 🏆User won`;
+
+         }else if(computerMove=='Ball'){
+           score.lost++;
+                  return ` 😔User loss`;
+   
+
+            }else{
+              score.tie++;
+                  return ` 😎it is a tie`;
+
+      }
+   }
+
+}
+
+
+function showResult(userMove,computerMove,result){
+  //  console.log(score); 
+   localStorage.setItem('score',JSON.stringify(score))
+
+   document.querySelector('#user-move').innerText = 
+   userMove  ? ` ${userChoiceMge}`: '';
+   //uper ase likh sakte truthi false ya undefine tarike likh sakte hai
+   document.querySelector('#computer-move').innerText = 
+   computerMove !==undefined ? computerChoiceMsg: '';
+
+   //ternary operator
+   document.querySelector('#result').innerText =  result || '';
+   document.querySelector('#score').innerText = score.displayScore()
+
+   
+
+}
+
+ </script>
+    
+</body>
+</html>

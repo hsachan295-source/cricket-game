@@ -1,0 +1,71 @@
+ /* Page center alignment */
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  background: linear-gradient(to right, #e3f2fd, #f1f8e9);
+  font-family: Arial, sans-serif;
+}
+
+/* Main container */
+.game-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  text-align: center;
+}
+
+/* Button row (bat/ball/stump) */
+.button-row {
+  display: flex;
+  gap: 15px;
+}
+
+/* Choice buttons */
+.choice-button {
+  border: none;
+  background: white;
+  border-radius: 10px;
+  padding: 10px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.choice-button:hover {
+  transform: scale(1.1);
+}
+
+/* Images */
+.choice-image {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+/* Reset button */
+.reset-btn {
+  padding: 8px 20px;
+  border: none;
+  background: #ff5252;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.reset-btn:hover {
+  background: #e53935;
+}
+
+/* Result text */
+h2 {
+  margin: 5px 0;
+}
+
+
+
+
